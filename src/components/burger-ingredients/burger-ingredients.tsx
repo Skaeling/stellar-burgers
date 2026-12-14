@@ -1,4 +1,10 @@
-import { BurgerIngredientsUI } from '@ui';
+import {
+  selectIngredients,
+  selectIngredientsError,
+  selectIngredientsLoading,
+} from '@/services/slices/ingredientsSlice';
+import { useSelector } from '@/services/store';
+import { BurgerIngredientsUI, Preloader } from '@ui';
 import { useMemo, useState, useRef, useEffect } from 'react';
 import { useInView } from 'react-intersection-observer';
 
@@ -10,7 +16,9 @@ export const BurgerIngredients = (): React.JSX.Element => {
   const titleMainRef = useRef<HTMLHeadingElement>(null);
   const titleSaucesRef = useRef<HTMLHeadingElement>(null);
   // TODO: Взять ингредиенты из стора
-  const ingredients: TIngredient[] = [];
+  const ingredients = useSelector(selectIngredients);
+  const isLoading = useSelector(selectIngredientsLoading);
+  const error = useSelector(selectIngredientsError);
 
   const [bunsRef, inViewBuns] = useInView({
     threshold: 0,
@@ -55,6 +63,14 @@ export const BurgerIngredients = (): React.JSX.Element => {
     () => ingredients.filter((item: TIngredient) => item.type === 'sauce'),
     [ingredients]
   );
+
+  if (isLoading) {
+    return <Preloader />;
+  }
+
+  if (error) {
+    return <p>Не удалось загрузить ингредиенты: {error}</p>;
+  }
 
   return (
     <BurgerIngredientsUI

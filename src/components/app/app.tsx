@@ -1,3 +1,4 @@
+import { fetchIngredients } from '@/services/slices/ingredientsSlice';
 import { AppHeader, IngredientDetails, Modal, OrderInfo } from '@components';
 import {
   ConstructorPage,
@@ -11,7 +12,10 @@ import {
   ResetPassword,
 } from '@pages';
 import { Preloader } from '@ui';
+import { useEffect } from 'react';
 import { Routes, Route, useNavigate } from 'react-router-dom';
+
+import { useDispatch } from '../../services/store';
 
 import type { AppContentProps } from './type';
 import type { TIngredient } from '@utils-types';
@@ -32,10 +36,15 @@ const App = (): React.JSX.Element => {
   const ingredients: TIngredient[] = [];
   const isIngredientsLoading = false;
   const ingredientsError = null;
+  const dispatch = useDispatch();
+  useEffect(() => {
+    void dispatch(fetchIngredients());
+  }, [dispatch]);
 
   return (
     <div className={styles.app}>
       <AppHeader />
+      {/* <RouteComponent></RouteComponent> */}
       <AppContent
         ingredients={ingredients}
         isLoading={isIngredientsLoading}
