@@ -1,4 +1,4 @@
-import { fetchIngredients } from '@/services/slices/ingredientsSlice';
+import { fetchIngredients, selectIngredients } from '@/services/slices/ingredientsSlice';
 import { AppHeader, IngredientDetails, Modal, OrderInfo } from '@components';
 import {
   ConstructorPage,
@@ -15,7 +15,7 @@ import { Preloader } from '@ui';
 import { useEffect } from 'react';
 import { Routes, Route, useNavigate } from 'react-router-dom';
 
-import { useDispatch } from '../../services/store';
+import { useDispatch, useSelector } from '../../services/store';
 
 import type { AppContentProps } from './type';
 import type { TIngredient } from '@utils-types';
@@ -33,7 +33,7 @@ export const ProtectedRoute = ({ children }: ProtectedRouteProps): React.JSX.Ele
 };
 
 const App = (): React.JSX.Element => {
-  const ingredients: TIngredient[] = [];
+  const ingredients: TIngredient[] = useSelector(selectIngredients);
   const isIngredientsLoading = false;
   const ingredientsError = null;
   const dispatch = useDispatch();
@@ -44,7 +44,6 @@ const App = (): React.JSX.Element => {
   return (
     <div className={styles.app}>
       <AppHeader />
-      {/* <RouteComponent></RouteComponent> */}
       <AppContent
         ingredients={ingredients}
         isLoading={isIngredientsLoading}
