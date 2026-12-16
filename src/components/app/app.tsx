@@ -18,7 +18,7 @@ import {
 } from '@pages';
 import { Preloader } from '@ui';
 import { useEffect } from 'react';
-import { Routes, Route, useNavigate, useLocation } from 'react-router-dom';
+import { Routes, Route, useNavigate, useLocation, useMatch } from 'react-router-dom';
 
 import { useDispatch, useSelector } from '../../services/store';
 
@@ -102,6 +102,13 @@ const RouteComponent = (): React.JSX.Element => {
   const locationState = location.state as ModalLocationState | null;
   const backgroundLocation = locationState?.background;
 
+  const feedOrderMatch = useMatch('/feed/:number');
+  const profileOrderMatch = useMatch('/profile/orders/:number');
+
+  const orderNumber = feedOrderMatch?.params.number ?? profileOrderMatch?.params.number;
+
+  const orderTitle = orderNumber ? `#${orderNumber}` : 'Информация о заказе';
+
   const handleCloseModal = (): void => {
     void navigate(-1);
   };
@@ -161,7 +168,18 @@ const RouteComponent = (): React.JSX.Element => {
         />
 
         {/* Модальные окна по url без фона  */}
-        <Route path="/feed/:number" element={<OrderInfo />} />
+        <Route
+          path="/feed/:number"
+          element={
+            <main className={styles.detailPageWrap}>
+              <h2 className={`${styles.detailHeader} text text_type_digits-default`}>
+                {orderTitle}
+              </h2>
+              <OrderInfo />
+            </main>
+          }
+        />
+
         <Route
           path="/ingredients/:id"
           element={
@@ -173,7 +191,17 @@ const RouteComponent = (): React.JSX.Element => {
             </main>
           }
         />
-        <Route path="/profile/orders/:number" element={<OrderInfo />} />
+        <Route
+          path="/profile/orders/:number"
+          element={
+            <main className={styles.detailPageWrap}>
+              <h2 className={`${styles.detailHeader} text text_type_digits-default`}>
+                {orderTitle}
+              </h2>
+              <OrderInfo />
+            </main>
+          }
+        />
 
         <Route path="*" element={<NotFound404 />} />
       </Routes>
@@ -184,7 +212,7 @@ const RouteComponent = (): React.JSX.Element => {
           <Route
             path="/feed/:number"
             element={
-              <Modal title="Оформляем заказ..." onClose={handleCloseModal}>
+              <Modal title={orderTitle} onClose={handleCloseModal}>
                 <OrderInfo />
               </Modal>
             }
@@ -200,7 +228,7 @@ const RouteComponent = (): React.JSX.Element => {
           <Route
             path="/profile/orders/:number"
             element={
-              <Modal title="ingridientDetails" onClose={handleCloseModal}>
+              <Modal title={orderTitle} onClose={handleCloseModal}>
                 <OrderInfo />
               </Modal>
             }

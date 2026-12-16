@@ -1,25 +1,41 @@
+import { selectIngredients } from '@/services/slices/ingredientsSlice';
+import {
+  fetchOrderDetails,
+  selectOrderDetails,
+  selectOrderDetailsError,
+  selectOrderDetailsIsLoading,
+} from '@/services/slices/orderDetailsSlice';
+import { useDispatch, useSelector } from '@/services/store';
 import { Preloader, OrderInfoUI } from '@ui';
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
+import { useParams } from 'react-router-dom';
 
 import type { TIngredient } from '@utils-types';
 
 export const OrderInfo = (): React.JSX.Element => {
   /** TODO: взять переменные orderData и ingredients из стора */
-  const orderData = {
-    createdAt: '',
-    ingredients: [],
-    _id: '',
-    status: '',
-    name: '',
-    updatedAt: 'string',
-    number: 0,
-  };
+  const dispatch = useDispatch();
+  const { number } = useParams<{ number: string }>();
 
-  const ingredients: TIngredient[] = [];
+  const orderNumber = Number(number);
+
+  const isValidOrderNumber = Number.isSafeInteger(orderNumber) && orderNumber > 0;
+
+  const orderData = useSelector(selectOrderDetails);
+  const ingredients: TIngredient[] = useSelector(selectIngredients);
+  const isLoading = useSelector(selectOrderDetailsIsLoading);
+  const error = useSelector(selectOrderDetailsError);
+
+  useEffect(() => {
+    if (isValidOrderNumber) {
+      void dispatch(fetchOrderDetails(orderNumber));
+    }
+  }, [dispatch, orderNumber, isValidOrderNumber]);
 
   /* Готовим данные для отображения */
   const orderInfo = useMemo(() => {
-    if (!orderData || !ingredients.length) return null;
+    if (!orderData || orderData.number !== orderNumber || !ingredients.length)
+      return null;
 
     const date = new Date(orderData.createdAt);
 
@@ -55,9 +71,17 @@ export const OrderInfo = (): React.JSX.Element => {
       date,
       total,
     };
-  }, [orderData, ingredients]);
+  }, [orderData, ingredients, orderNumber]);
 
-  if (!orderInfo) {
+  if (!isValidOrderNumber) {
+    return <p>Некорректный номер заказа</p>;
+  }
+
+  if (error) {
+    return <p>{error.message ?? 'Не удалось загрузить заказ'}</p>;
+  }
+
+  if (isLoading || !orderInfo) {
     return <Preloader />;
   }
 
