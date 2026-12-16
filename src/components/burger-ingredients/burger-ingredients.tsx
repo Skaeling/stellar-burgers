@@ -69,7 +69,7 @@ export const BurgerIngredients = (): React.JSX.Element => {
   }
 
   if (error) {
-    return <p>Не удалось загрузить ингредиенты: {error}</p>;
+    return <p>{error.message}</p>;
   }
 
   return (

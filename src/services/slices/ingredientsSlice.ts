@@ -1,12 +1,12 @@
 import { getIngredientsApi } from '@/utils/burger-api';
-import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+import { createAsyncThunk, createSlice, type SerializedError } from '@reduxjs/toolkit';
 
 import type { TIngredient } from '@/utils/types';
 
 type IngredientsState = {
   items: TIngredient[];
   isLoading: boolean;
-  error: string | null;
+  error: SerializedError | null;
 };
 
 const initialState: IngredientsState = {
@@ -36,13 +36,13 @@ const ingredientsSlise = createSlice({
       })
       .addCase(fetchIngredients.rejected, (state, action) => {
         state.isLoading = false;
-        state.error = action.error.message ?? 'Не удалось загрузить ингредиенты';
+        state.error = action.error;
       });
   },
   selectors: {
     selectIngredients: (state): TIngredient[] => state.items,
     selectIngredientsLoading: (state): boolean => state.isLoading,
-    selectIngredientsError: (state): string | null => state.error,
+    selectIngredientsError: (state): SerializedError | null => state.error,
   },
 });
 
