@@ -23,10 +23,10 @@ export const ProfileMenu = (): React.JSX.Element => {
 
   return (
     <>
-      <ProfileMenuUI handleLogout={handleLogout} pathname={pathname} />;
+      <ProfileMenuUI handleLogout={handleLogout} pathname={pathname} />
       {error && (
         <p className="text text_type_main-default mt-4">
-          {error?.message ?? 'Не удалось выаолнить запрос'}
+          {error?.message ?? 'Не удалось выполнить запрос'}
         </p>
       )}
     </>

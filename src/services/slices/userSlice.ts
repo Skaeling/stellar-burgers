@@ -4,6 +4,7 @@ import {
   logoutApi,
   refreshToken,
   registerUserApi,
+  updateUserApi,
   type TLoginData,
   type TRegisterData,
 } from '@/utils/burger-api';
@@ -18,6 +19,8 @@ type UserState = {
   isLoading: boolean;
   isAuthChecked: boolean;
   error: SerializedError | null;
+  isUpdating: boolean;
+  updateError: SerializedError | null;
 };
 
 const initialState: UserState = {
@@ -25,6 +28,8 @@ const initialState: UserState = {
   isLoading: false,
   isAuthChecked: false,
   error: null,
+  isUpdating: false,
+  updateError: null,
 };
 
 export const registerUser = createAsyncThunk(
@@ -91,12 +96,27 @@ export const logoutUser = createAsyncThunk('user/logout', async (): Promise<void
   localStorage.removeItem('refreshToken');
 });
 
+export const updateUser = createAsyncThunk(
+  'user/update',
+  async (data: Partial<TRegisterData>): Promise<TUser> => {
+    const response = await updateUserApi(data);
+    if (!response.success) {
+      throw new Error('Данные не были сохранены');
+    }
+
+    return response.user;
+  }
+);
+
 const userSlice = createSlice({
   name: 'user',
   initialState,
   reducers: {
     clearUserError: (state): void => {
       state.error = null;
+    },
+    clearUpdateUserError: (state): void => {
+      state.updateError = null;
     },
   },
   extraReducers: (builder) => {
@@ -156,6 +176,18 @@ const userSlice = createSlice({
       .addCase(logoutUser.rejected, (state, action) => {
         state.isLoading = false;
         state.error = action.error;
+      })
+      .addCase(updateUser.pending, (state) => {
+        state.isUpdating = true;
+        state.updateError = null;
+      })
+      .addCase(updateUser.fulfilled, (state, action) => {
+        state.isUpdating = false;
+        state.user = action.payload;
+      })
+      .addCase(updateUser.rejected, (state, action) => {
+        state.isUpdating = false;
+        state.updateError = action.error;
       });
   },
   selectors: {
@@ -163,12 +195,20 @@ const userSlice = createSlice({
     selectUserLoading: (state): boolean => state.isLoading,
     selectisAuthChecked: (state): boolean => state.isAuthChecked,
     selectUserError: (state): SerializedError | null => state.error,
+    selectUserUpdating: (state): boolean => state.isUpdating,
+    selectUpdateUserError: (state): SerializedError | null => state.updateError,
   },
 });
 
-export const { clearUserError } = userSlice.actions;
+export const { clearUserError, clearUpdateUserError } = userSlice.actions;
 
-export const { selectUser, selectUserLoading, selectisAuthChecked, selectUserError } =
-  userSlice.selectors;
+export const {
+  selectUser,
+  selectUserLoading,
+  selectisAuthChecked,
+  selectUserError,
+  selectUserUpdating,
+  selectUpdateUserError,
+} = userSlice.selectors;
 
 export default userSlice.reducer;
