@@ -4,6 +4,7 @@ import {
   selectIngredientsError,
   selectIngredientsLoading,
 } from '@/services/slices/ingredientsSlice';
+import { checkUserAuth } from '@/services/slices/userSlice';
 import { AppHeader, IngredientDetails, Modal, OrderInfo } from '@components';
 import {
   ConstructorPage,
@@ -21,6 +22,7 @@ import { useEffect } from 'react';
 import { Routes, Route, useNavigate, useLocation, useMatch } from 'react-router-dom';
 
 import { useDispatch, useSelector } from '../../services/store';
+import { ProtectedRoute } from '../protected-route/protected-route';
 
 import type { AppContentProps } from './type';
 import type { TIngredient } from '@utils-types';
@@ -30,16 +32,8 @@ import '../../index.css';
 
 import styles from './app.module.css';
 
-type ProtectedRouteProps = {
-  children: React.ReactElement;
-};
-
 type ModalLocationState = {
   background?: Location;
-};
-
-export const ProtectedRoute = ({ children }: ProtectedRouteProps): React.JSX.Element => {
-  return children;
 };
 
 const App = (): React.JSX.Element => {
@@ -49,6 +43,7 @@ const App = (): React.JSX.Element => {
   const dispatch = useDispatch();
   useEffect(() => {
     void dispatch(fetchIngredients());
+    void dispatch(checkUserAuth());
   }, [dispatch]);
 
   return (
@@ -121,7 +116,7 @@ const RouteComponent = (): React.JSX.Element => {
         <Route
           path="/login"
           element={
-            <ProtectedRoute>
+            <ProtectedRoute onlyUnAuth>
               <Login />
             </ProtectedRoute>
           }
@@ -129,7 +124,7 @@ const RouteComponent = (): React.JSX.Element => {
         <Route
           path="/register"
           element={
-            <ProtectedRoute>
+            <ProtectedRoute onlyUnAuth>
               <Register />
             </ProtectedRoute>
           }
@@ -137,7 +132,7 @@ const RouteComponent = (): React.JSX.Element => {
         <Route
           path="/forgot-password"
           element={
-            <ProtectedRoute>
+            <ProtectedRoute onlyUnAuth>
               <ForgotPassword />
             </ProtectedRoute>
           }
@@ -145,7 +140,7 @@ const RouteComponent = (): React.JSX.Element => {
         <Route
           path="/reset-password"
           element={
-            <ProtectedRoute>
+            <ProtectedRoute onlyUnAuth>
               <ResetPassword />
             </ProtectedRoute>
           }
@@ -194,12 +189,14 @@ const RouteComponent = (): React.JSX.Element => {
         <Route
           path="/profile/orders/:number"
           element={
-            <main className={styles.detailPageWrap}>
-              <h2 className={`${styles.detailHeader} text text_type_digits-default`}>
-                {orderTitle}
-              </h2>
-              <OrderInfo />
-            </main>
+            <ProtectedRoute>
+              <main className={styles.detailPageWrap}>
+                <h2 className={`${styles.detailHeader} text text_type_digits-default`}>
+                  {orderTitle}
+                </h2>
+                <OrderInfo />
+              </main>
+            </ProtectedRoute>
           }
         />
 
@@ -228,9 +225,11 @@ const RouteComponent = (): React.JSX.Element => {
           <Route
             path="/profile/orders/:number"
             element={
-              <Modal title={orderTitle} onClose={handleCloseModal}>
-                <OrderInfo />
-              </Modal>
+              <ProtectedRoute>
+                <Modal title={orderTitle} onClose={handleCloseModal}>
+                  <OrderInfo />
+                </Modal>
+              </ProtectedRoute>
             }
           />
         </Routes>

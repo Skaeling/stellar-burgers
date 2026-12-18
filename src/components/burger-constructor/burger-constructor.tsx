@@ -1,7 +1,9 @@
 import { selectConstructorItems } from '@/services/slices/constructorSlice';
+import { selectUser } from '@/services/slices/userSlice';
 import { useSelector } from '@/services/store';
 import { BurgerConstructorUI } from '@ui';
 import { useMemo } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 import type { TConstructorIngredient, TConstructorState, TOrder } from '@utils-types';
 
@@ -10,8 +12,15 @@ export const BurgerConstructor = (): React.JSX.Element | null => {
   const constructorItems: TConstructorState = useSelector(selectConstructorItems);
   const orderRequest = false;
   const orderModalData: TOrder | null = null;
+  const user = useSelector(selectUser);
+  const navigate = useNavigate();
+  const location = useLocation();
 
   const onOrderClick = (): void => {
+    if (!user) {
+      void navigate('/login', { state: { from: location } });
+      return;
+    }
     if (!constructorItems.bun || orderRequest) return;
     // TODO: Оформить заказ
   };
