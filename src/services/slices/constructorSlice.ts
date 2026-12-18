@@ -1,5 +1,7 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
+import { createOrder } from './orderSlice';
+
 import type { TConstructorIngredient, TConstructorState } from '@/utils/types';
 
 const initialState: TConstructorState = {
@@ -40,6 +42,9 @@ const constructorSlice = createSlice({
       state.ingredients[fromIndex] = targetIngredient;
       state.ingredients[toIndex] = ingredient;
     },
+  },
+  extraReducers: (builder) => {
+    builder.addCase(createOrder.fulfilled, () => initialState);
   },
   selectors: {
     selectConstructorItems: (state): TConstructorState => state,
