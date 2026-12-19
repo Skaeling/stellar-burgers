@@ -1,24 +1,30 @@
-import { forgotPasswordApi } from '@api';
+import { forgotPassword } from '@/services/slices/userSlice';
+import { useDispatch } from '@/services/store';
 import { ForgotPasswordUI } from '@ui-pages';
 import { useState, type SyntheticEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 
+import type { SerializedError } from '@reduxjs/toolkit';
+
 export const ForgotPassword = (): React.JSX.Element => {
   const [email, setEmail] = useState('');
-  const [error, setError] = useState<Error | null>(null);
+  const [error, setError] = useState<SerializedError | null>(null);
 
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
   const handleSubmit = (e: SyntheticEvent): void => {
     e.preventDefault();
 
     setError(null);
-    void forgotPasswordApi({ email })
+    void dispatch(forgotPassword({ email }))
+      .unwrap()
       .then(() => {
-        localStorage.setItem('resetPassword', 'true');
         void navigate('/reset-password', { replace: true });
       })
-      .catch((err: Error) => setError(err));
+      .catch((err: SerializedError) => {
+        setError(err);
+      });
   };
 
   return (

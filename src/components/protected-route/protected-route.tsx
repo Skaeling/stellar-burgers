@@ -1,6 +1,6 @@
 import { selectisAuthChecked, selectUser } from '@/services/slices/userSlice';
 import { useSelector } from '@/services/store';
-import { Navigate, useLocation } from 'react-router-dom';
+import { Navigate, useLocation, type Location } from 'react-router-dom';
 
 import { Preloader } from '../ui/preloader';
 

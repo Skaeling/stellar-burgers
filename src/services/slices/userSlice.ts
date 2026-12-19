@@ -1,9 +1,11 @@
 import {
+  forgotPasswordApi,
   getUserApi,
   loginUserApi,
   logoutApi,
   refreshToken,
   registerUserApi,
+  resetPasswordApi,
   updateUserApi,
   type TLoginData,
   type TRegisterData,
@@ -105,6 +107,22 @@ export const updateUser = createAsyncThunk(
     }
 
     return response.user;
+  }
+);
+
+export const forgotPassword = createAsyncThunk(
+  'user/forgotPassword',
+  async (data: { email: string }): Promise<void> => {
+    await forgotPasswordApi(data);
+    localStorage.setItem('resetPassword', 'true');
+  }
+);
+
+export const resetPassword = createAsyncThunk(
+  'user/resetPassword',
+  async (data: { password: string; token: string }): Promise<void> => {
+    await resetPasswordApi(data);
+    localStorage.removeItem('resetPassword');
   }
 );
 
