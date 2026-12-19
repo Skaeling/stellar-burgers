@@ -4,6 +4,7 @@ import {
   ProfileIcon,
   Logo,
 } from '@krgaa/react-developer-burger-ui-components';
+import { clsx } from 'clsx';
 import { Link, NavLink, type NavLinkRenderProps } from 'react-router-dom';
 
 import type { TAppHeaderUIProps } from './type';
@@ -11,7 +12,9 @@ import type { TAppHeaderUIProps } from './type';
 import styles from './app-header.module.css';
 
 const getLinkClassName = ({ isActive }: NavLinkRenderProps): string => {
-  return `${styles.link} ${isActive ? styles.link_active : ''}`;
+  return clsx(styles.link, {
+    [styles.link_active]: isActive,
+  });
 };
 
 const getIconType = (isActive: boolean): 'primary' | 'secondary' => {
@@ -20,7 +23,7 @@ const getIconType = (isActive: boolean): 'primary' | 'secondary' => {
 
 export const AppHeaderUI = ({ userName }: TAppHeaderUIProps): React.JSX.Element => (
   <header className={styles.header}>
-    <nav className={`${styles.menu} p-4`}>
+    <nav className={clsx(styles.menu, 'p-4')}>
       <div className={styles.menu_part_left}>
         <NavLink to="/" end className={getLinkClassName}>
           {({ isActive }) => (

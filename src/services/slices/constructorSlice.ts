@@ -47,7 +47,7 @@ const constructorSlice = createSlice({
     builder.addCase(createOrder.fulfilled, () => initialState);
   },
   selectors: {
-    selectConstructorItems: (state): TConstructorState => state,
+    selectConstructorItems: (state) => state,
   },
 });
 

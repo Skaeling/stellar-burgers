@@ -53,9 +53,9 @@ export const orderDetailsSlice = createSlice({
       });
   },
   selectors: {
-    selectOrderDetails: (state): TOrder | null => state.orderData,
-    selectOrderDetailsIsLoading: (state): boolean => state.isLoading,
-    selectOrderDetailsError: (state): SerializedError | null => state.error,
+    selectOrderDetails: (state) => state.orderData,
+    selectOrderDetailsIsLoading: (state) => state.isLoading,
+    selectOrderDetailsError: (state) => state.error,
   },
 });
 

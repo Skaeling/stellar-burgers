@@ -1,13 +1,9 @@
 import { getFeedsApi } from '@/utils/burger-api';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 
-import type { TOrder } from '@utils-types';
+import type { TFeedState } from '@utils-types';
 
-type FeedState = {
-  orders: TOrder[];
-  total: number;
-  totalToday: number;
-  isLoading: boolean;
+type FeedState = TFeedState & {
   error: string | null;
 };
 
@@ -43,9 +39,9 @@ const feedSlise = createSlice({
       });
   },
   selectors: {
-    selectFeedOrders: (state): TOrder[] => state.orders,
-    selectFeedLoading: (state): boolean => state.isLoading,
-    selectFeedError: (state): string | null => state.error,
+    selectFeedOrders: (state) => state.orders,
+    selectFeedLoading: (state) => state.isLoading,
+    selectFeedError: (state) => state.error,
   },
 });
 

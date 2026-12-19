@@ -112,7 +112,7 @@ export const updateUser = createAsyncThunk(
 
 export const forgotPassword = createAsyncThunk(
   'user/forgotPassword',
-  async (data: { email: string }): Promise<void> => {
+  async (data: Parameters<typeof forgotPasswordApi>[0]): Promise<void> => {
     await forgotPasswordApi(data);
     localStorage.setItem('resetPassword', 'true');
   }
@@ -120,7 +120,7 @@ export const forgotPassword = createAsyncThunk(
 
 export const resetPassword = createAsyncThunk(
   'user/resetPassword',
-  async (data: { password: string; token: string }): Promise<void> => {
+  async (data: Parameters<typeof resetPasswordApi>[0]): Promise<void> => {
     await resetPasswordApi(data);
     localStorage.removeItem('resetPassword');
   }
@@ -209,12 +209,12 @@ const userSlice = createSlice({
       });
   },
   selectors: {
-    selectUser: (state): TUser | null => state.user,
-    selectUserLoading: (state): boolean => state.isLoading,
-    selectisAuthChecked: (state): boolean => state.isAuthChecked,
-    selectUserError: (state): SerializedError | null => state.error,
-    selectUserUpdating: (state): boolean => state.isUpdating,
-    selectUpdateUserError: (state): SerializedError | null => state.updateError,
+    selectUser: (state) => state.user,
+    selectUserLoading: (state) => state.isLoading,
+    selectisAuthChecked: (state) => state.isAuthChecked,
+    selectUserError: (state) => state.error,
+    selectUserUpdating: (state) => state.isUpdating,
+    selectUpdateUserError: (state) => state.updateError,
   },
 });
 

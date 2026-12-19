@@ -83,7 +83,7 @@ export const BurgerConstructorUI = ({
         type="primary"
         size="large"
         onClick={onOrderClick}
-        disabled={orderRequest}
+        disabled={!constructorItems.bun || orderRequest}
       >
         Оформить заказ
       </Button>

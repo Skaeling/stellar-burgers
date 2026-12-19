@@ -40,9 +40,9 @@ const ingredientsSlise = createSlice({
       });
   },
   selectors: {
-    selectIngredients: (state): TIngredient[] => state.items,
-    selectIngredientsLoading: (state): boolean => state.isLoading,
-    selectIngredientsError: (state): SerializedError | null => state.error,
+    selectIngredients: (state) => state.items,
+    selectIngredientsLoading: (state) => state.isLoading,
+    selectIngredientsError: (state) => state.error,
   },
 });
 

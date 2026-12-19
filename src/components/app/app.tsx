@@ -18,6 +18,7 @@ import {
   ResetPassword,
 } from '@pages';
 import { Preloader } from '@ui';
+import { clsx } from 'clsx';
 import { useEffect } from 'react';
 import { Routes, Route, useNavigate, useLocation, useMatch } from 'react-router-dom';
 
@@ -73,7 +74,7 @@ const AppContent = ({
 
   if (error) {
     return (
-      <p className={`${styles.message} text text_type_main-medium`}>
+      <p className={clsx(styles.message, 'text text_type_main-medium')}>
         Не удалось загрузить ингредиенты
         {error.message ?? 'Не удалось загрузить ингредиенты'}
       </p>
@@ -82,7 +83,9 @@ const AppContent = ({
 
   if (!ingredients.length) {
     return (
-      <p className={`${styles.message} text text_type_main-medium`}>Нет ингредиентов</p>
+      <p className={clsx(styles.message, 'text text_type_main-medium')}>
+        Нет ингредиентов
+      </p>
     );
   }
 
@@ -167,7 +170,7 @@ const RouteComponent = (): React.JSX.Element => {
           path="/feed/:number"
           element={
             <main className={styles.detailPageWrap}>
-              <h2 className={`${styles.detailHeader} text text_type_digits-default`}>
+              <h2 className={clsx(styles.detailHeader, 'text text_type_digits-default')}>
                 {orderTitle}
               </h2>
               <OrderInfo />
@@ -179,7 +182,7 @@ const RouteComponent = (): React.JSX.Element => {
           path="/ingredients/:id"
           element={
             <main className={styles.detailPageWrap}>
-              <h3 className={`${styles.detailHeader} text text_type_main-large`}>
+              <h3 className={clsx(styles.detailHeader, 'text text_type_main-large')}>
                 {ingredientDetailsTitle}{' '}
               </h3>
               <IngredientDetails />
@@ -191,7 +194,9 @@ const RouteComponent = (): React.JSX.Element => {
           element={
             <ProtectedRoute>
               <main className={styles.detailPageWrap}>
-                <h2 className={`${styles.detailHeader} text text_type_digits-default`}>
+                <h2
+                  className={clsx(styles.detailHeader, 'text text_type_digits-default')}
+                >
                   {orderTitle}
                 </h2>
                 <OrderInfo />
